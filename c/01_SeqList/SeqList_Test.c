@@ -1,5 +1,4 @@
 #include "SeqList.h"
-#include "SeqList.c"
 
 #include <stdio.h>
 
@@ -11,7 +10,7 @@ static bool PrintElem(ElemType e) {
 
 int main(){
     SeqList L;
-    SeqList_Init(&L, 100);
+    SeqList_Init(&L, 2);
     SeqList_Insert(&L, 1, 46);
     SeqList_Insert(&L, 2, 91);
     SeqList_Insert(&L, 3, 13);
@@ -22,4 +21,9 @@ int main(){
     printf("\n");
 
     SeqList_Destroy(&L);
+    SeqList_Traverse(&L, PrintElem);
+    SeqList_Insert(&L, 1, 52);
+    SeqList_Traverse(&L, PrintElem);
+
+    return 0;
 }

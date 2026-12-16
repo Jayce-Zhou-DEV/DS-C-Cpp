@@ -21,7 +21,7 @@
 ```text
 DS-C-Cpp/
 ├── c/                          # C 版实现（按学习顺序编号）
-│   ├── 01_SeqList/             # 顺序表（动态数组）
+│   ├── 01_SeqList/             # 顺序表（动态数组） 👈 进行中
 │   ├── 02_LinkedList/          # 链表   👈 下一个
 │   │   ├── singly/             #   单链表（不带头结点）
 │   │   ├── singly_head/        #   单链表（带头结点 / 哨兵）
@@ -70,27 +70,30 @@ DS-C-Cpp/
 │       ├── block/              #   分块查找（索引顺序表）
 │       └── hash/               #   哈希表
 ├── cpp/                        # C++ 版，与 c/ 完全同构镜像
-├── build/                      # 编译产物（已被 .gitignore 忽略）
+├── docs/                       # ADT 约定（docs/ADT/ 下每个结构一份）
 ├── main.c                      # 临时试验场：随手验证想法，不参与模块编译
 ├── README.md
 └── .gitignore
 ```
 
 > 规则：
-> - **一个数据结构 = 一个目录**，目录内 `Xxx.h` + `Xxx.c` + `test_Xxx.c` 三件套；
+> - **一个数据结构 = 一个目录**，目录内 `Xxx.h` + `Xxx.c` + `Xxx_Test.c` + `Makefile`；
 > - **变体 = 子目录**：只有“操作语义真的变了”才拆——遍历终止条件不同、能否 O(1) 拿到前驱、
 >   内存模型不同，都属于语义变化，应独立成目录（如 `02_LinkedList` 的六个子目录）；
 >   仅改元素类型、加个辅助函数这类变化，不新建目录；
 > - **编号即学习顺序**，照着 01 → 10 推进，不需要每次重新决定学什么；
-> - 编译产物一律丢进 `build/`，源码目录保持干净。
+> - 编译产物一律丢进各结构目录自己的 `build/`（`.gitignore` 已忽略），不要提交。
 
 ## ✅ 学习进度
 
+- **C 版 `01_SeqList`**（进行中，11 / 18 对外接口，已使用 `Makefile` 分离编译）
+  - 已实现：`SeqList_Init`、`SeqList_Destroy`、`SeqList_Length`、`SeqList_IsEmpty`、`SeqList_GetElem`、`SeqList_SetElem`、`SeqList_LocateElem`、`SeqList_Insert`（含内部 `SeqList_EnsureCapacity`）、`SeqList_Delete`、`SeqList_Traverse`、`SeqList_Equal`
+  - 待实现：`SeqList_Clear`、`SeqList_IsFull`、`SeqList_PriorElem`、`SeqList_NextElem`、`SeqList_Reserve`、`SeqList_Merge`、`SeqList_Print`
 
 ## 🗺️ 学习路线（照着目录编号推进）
 
-- [ ] `01_SeqList` 顺序表 SeqList（动态数组 `SqList`）👈 **下一个学这个**
-- [ ] `02_LinkedList` 链表 LinkedList
+- [ ] `01_SeqList` 顺序表 SeqList（动态数组）👈 **进行中**
+- [ ] `02_LinkedList` 链表 LinkedList 👈 **下一个**
   - [ ] `singly` 单链表（不带头结点）
   - [ ] `singly_head` 单链表（带头结点 / 哨兵）
   - [ ] `doubly` 双链表（head + tail，已知结点 O(1) 删除）
@@ -137,8 +140,21 @@ DS-C-Cpp/
 - **函数名带结构前缀**：`SinglyList_Insert` / `DList_Insert` / `CSList_Insert`，避免以后把多个结构链接进同一个程序时符号冲突；
 - **返回值统一**：返回 `bool` 的成功 `true` / 失败 `false`；返回 `int` 的成功 `0` / 失败负值，并在各自头文件顶部注明。
 
+## 🛠 编译与运行
+
+每个结构目录自带一份 `Makefile`（在 Git Bash 里运行），产物进本目录的 `build/`：
+
+```text
+make            # 编译
+make run        # 编译并运行
+make clean      # 删除 build/
+```
+
+在仓库根目录也可以直接指挥某个结构：`make -C c/01_SeqList run`。
+进入新结构时复制上一份 `Makefile`，只改 `NAME` 和 `SRCS` 两行。
+
 ## 📝 备注
 
-- 编译产物统一生成在 `build/` 下（`.gitignore` 已忽略），不要提交到仓库；
+- 编译产物统一生成在各结构目录的 `build/` 下（`.gitignore` 已忽略），不要提交到仓库；
   如已误提交，可加入 `.gitignore` 的"可执行文件"区并 `git rm --cached <文件名>`。
 - 学习笔记和解题思路会随进度补充到这里。

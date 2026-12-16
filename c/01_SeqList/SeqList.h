@@ -34,16 +34,16 @@ void SeqList_Clear(SeqList *L);
 
 /* ------------------------------ 状态与访问 ------------------------------ */
 
-/* 返回当前元素个数 */
+/* 返回当前元素个数（L == NULL 时返回 0） */
 int SeqList_Length(const SeqList *L);
 
-/* 空表？ */
+/* 空表？（L == NULL 也算空，返回 true） */
 bool SeqList_IsEmpty(const SeqList *L);
 
 /* 表满？ */
 bool SeqList_IsFull(const SeqList *L);
 
-/* 用 *e 返回第 i 个元素 */
+/* 用 *e 返回第 i 个元素（e 不能为 NULL，否则返回 false） */
 bool SeqList_GetElem(const SeqList *L, int i, ElemType *e);
 
 /* 把第 i 个元素置为 e */
@@ -63,7 +63,7 @@ bool SeqList_NextElem(const SeqList *L, ElemType cur_e, ElemType *next_e);
 /* 在第 i 个位置之前插入 e，1 ≤ i ≤ length + 1（i = length + 1 即追加） */
 bool SeqList_Insert(SeqList *L, int i, ElemType e);
 
-/* 删除第 i 个元素，用 *e 返回其值，1 ≤ i ≤ length */
+/* 删除第 i 个元素，用 *e 返回其值，1 ≤ i ≤ length（e 可以为 NULL，表示不要被删的值） */
 bool SeqList_Delete(SeqList *L, int i, ElemType *e);
 
 /* 把容量调整为 new_capacity（new_capacity ≥ length） */

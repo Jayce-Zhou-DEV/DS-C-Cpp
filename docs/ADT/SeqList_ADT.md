@@ -22,7 +22,7 @@ ADT SeqList {
            1 ≤ i ≤ length + 1（此时表示追加到表尾）。
         3. 空表：length == 0；表满：length == capacity。有效数据区为下标区间 [0, length-1]。
         4. ElemType 为可赋值、可比较的元素类型；元素之间的比较由 compare 函数给出语义。
-        5. 凡返回状态的操作，成功返回 OK / true；失败（越界、表满、空表等）返回
+        5. 凡返回状态的操作，成功返回 OK / true；失败（非法参数、越界、表满、空表等）返回
            ERROR / false，且保证原有数据不被破坏。
         6. 按位序取值与置值的时间复杂度为 O(1)；插入、删除需移动元素，
            平均移动 n/2 个元素，时间复杂度为 O(n)。
@@ -32,9 +32,10 @@ ADT SeqList {
     基本操作：
 
         SeqList_Init(&L, capacity)
-            初始条件：capacity ≥ 0，L 尚未初始化。
-            操作结果：构造一个空的顺序表 L，分配 capacity 个元素单元的连续存储空间，
-                      置 length = 0、capacity = capacity。
+            初始条件：L 尚未初始化（capacity 可传任意 int 值）。
+            操作结果：构造一个空的顺序表 L，置 length = 0。
+                      若 capacity > 0，分配 capacity 个元素单元的连续存储空间；
+                      若 capacity <= 0，采用默认初始容量（如 SEQLIST_INIT_CAPACITY）分配空间
 
         SeqList_Destroy(&L)
             初始条件：顺序表 L 已存在。
